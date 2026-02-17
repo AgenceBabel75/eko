@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banque EkoBourse – Banque privée depuis 1786</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C4A052; --gold-light: #E2C882;
+      --dark: #0D0D0D; --deep: #111318; --panel: #16191F; --card: #1C2028;
+      --border: rgba(196,160,82,0.18); --text: #E8E4DC; --muted: #8A8A8A; --white: #FFFFFF;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 72px;
+      background: rgba(13,13,13,0.9); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 600; color: var(--gold); letter-spacing: 0.04em; text-decoration: none; }
+    .nav-logo span { color: var(--text); font-weight: 300; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .25s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 24px; border: 1px solid var(--gold); color: var(--gold); background: transparent; cursor: pointer; transition: all .25s; text-decoration: none; }
+    .nav-cta:hover { background: var(--gold); color: var(--dark); }
+
+    #hero { min-height: 100vh; display: flex; align-items: center; padding: 100px 5% 60px; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(196,160,82,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, rgba(196,160,82,0.04) 0%, transparent 60%), linear-gradient(160deg, #0D0D0D 0%, #111318 100%); }
+    .hero-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(196,160,82,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(196,160,82,0.04) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, black 0%, transparent 70%); }
+    .hero-content { position: relative; max-width: 700px; }
+    .hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 1.8rem; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero-desc { font-size: 1rem; font-weight: 300; line-height: 1.8; color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { display: inline-block; padding: 15px 36px; background: var(--gold); color: var(--dark); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all .25s; }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline { display: inline-block; padding: 14px 36px; border: 1px solid rgba(196,160,82,0.35); color: var(--text); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all .25s; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+    section { padding: 100px 5%; }
+    .section-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+    .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--white); }
+    h2 em { font-style: italic; color: var(--gold); }
+
+    #services { background: var(--deep); }
+    .services-header { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; margin-bottom: 5rem; }
+    .services-intro { font-size: 0.95rem; line-height: 1.9; color: var(--muted); font-weight: 300; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); }
+    .service-card { background: var(--panel); padding: 3rem 2.5rem; transition: background .3s; position: relative; overflow: hidden; }
+    .service-card:hover { background: var(--card); }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: rgba(196,160,82,0.12); line-height: 1; margin-bottom: 1.5rem; }
+    .service-icon { width: 44px; height: 44px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .service-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: var(--white); margin-bottom: 1rem; }
+    .service-desc { font-size: 0.88rem; line-height: 1.8; color: var(--muted); }
+    .service-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 2rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: gap .25s; }
+    .service-link:hover { gap: 14px; }
+    .service-link svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; }
+
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-visual { position: relative; aspect-ratio: 4/5; }
+    .about-img-frame { width: 100%; height: 100%; background: linear-gradient(135deg, var(--panel) 0%, var(--card) 100%); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .about-img-frame::before { content: ''; position: absolute; top: -40%; left: -40%; width: 180%; height: 180%; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(196,160,82,0.08) 0%, transparent 70%); animation: pulse 6s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.6; } }
+    .about-year { font-family: 'Cormorant Garamond', serif; font-size: 7rem; font-weight: 300; color: rgba(196,160,82,0.15); position: relative; z-index: 1; line-height: 1; }
+    .about-badge { position: absolute; bottom: -20px; right: -20px; width: 130px; height: 130px; background: var(--gold); color: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem; }
+    .about-badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; line-height: 1; }
+    .about-badge-text { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; line-height: 1.3; }
+    .about-content { padding-right: 2rem; }
+    .about-text { font-size: 0.95rem; line-height: 1.9; color: var(--muted); font-weight: 300; margin-top: 1.5rem; }
+    .about-advantages { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .advantage { display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem 1.5rem; border: 1px solid var(--border); transition: border-color .25s; }
+    .advantage:hover { border-color: rgba(196,160,82,0.4); }
+    .advantage-icon { width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .advantage-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .advantage-title { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; color: var(--white); text-transform: uppercase; margin-bottom: 4px; }
+    .advantage-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .gold-divider { width: 40px; height: 1px; background: var(--gold); margin: 2rem 0; }
+
+    #values { background: var(--deep); text-align: center; }
+    .values-header { max-width: 680px; margin: 0 auto 5rem; }
+    .values-header .section-eyebrow { justify-content: center; }
+    .values-header .section-eyebrow::before { display: none; }
+    .values-subtitle { font-size: 0.95rem; line-height: 1.8; color: var(--muted); font-weight: 300; margin-top: 1.2rem; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); }
+    .value-card { background: var(--panel); padding: 3.5rem 2.5rem; transition: background .3s; text-align: left; }
+    .value-card:hover { background: #1A1E27; }
+    .value-num { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold); margin-bottom: 1.5rem; font-weight: 300; letter-spacing: 0.1em; }
+    .value-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: var(--white); margin-bottom: 1rem; }
+    .value-desc { font-size: 0.87rem; line-height: 1.8; color: var(--muted); }
+
+    #cta-band { background: linear-gradient(135deg, #1A1710 0%, #0D0D0D 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; padding: 80px 5%; position: relative; overflow: hidden; }
+    #cta-band::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 600px; height: 600px; background: radial-gradient(ellipse, rgba(196,160,82,0.06) 0%, transparent 70%); }
+    .cta-content { position: relative; }
+    #cta-band h2 { margin-bottom: 1.2rem; }
+    .cta-sub { font-size: 1rem; color: var(--muted); margin-bottom: 2.5rem; font-weight: 300; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    #contact { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .contact-info h2 { margin-bottom: 1.5rem; }
+    .contact-info p { font-size: 0.9rem; line-height: 1.9; color: var(--muted); font-weight: 300; margin-bottom: 2.5rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; font-size: 0.88rem; color: var(--muted); }
+    .contact-item svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    input, select, textarea { background: var(--panel); border: 1px solid var(--border); color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.88rem; padding: 14px 16px; width: 100%; outline: none; transition: border-color .25s; appearance: none; -webkit-appearance: none; }
+    input::placeholder, textarea::placeholder { color: var(--muted); }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    textarea { height: 130px; resize: vertical; }
+    select { cursor: pointer; }
+    select option { background: var(--panel); }
+    .form-submit { background: var(--gold); color: var(--dark); border: none; cursor: pointer; padding: 15px 36px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background .25s; align-self: flex-start; }
+    .form-submit:hover { background: var(--gold-light); }
+    .form-note { font-size: 0.75rem; color: var(--muted); }
+
+    footer { background: #0A0A0A; border-top: 1px solid var(--border); padding: 60px 5% 30px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--gold); margin-bottom: 1rem; display: block; }
+    .footer-tagline { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .footer-col-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links a { font-size: 0.83rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+    .footer-legal { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+    .footer-legal a { font-size: 0.73rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .footer-legal a:hover { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .services-header, #about, #contact { grid-template-columns: 1fr; }
+      .services-grid, .values-grid { grid-template-columns: 1fr; }
+      .about-visual { aspect-ratio: 3/2; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 600px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Eko<span>Bourse</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Notre histoire</a></li>
+    <li><a href="#values">Engagements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Prendre rendez-vous</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Depuis 1786 — Huit générations de banquiers</p>
+    <h1>Votre capital,<br><em>notre engagement</em><br>de génération en génération.</h1>
+    <p class="hero-desc">Banquiers privés indépendants depuis plus de deux siècles, nous accompagnons entrepreneurs et investisseurs dans la gestion, la valorisation et la transmission de leur patrimoine.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Découvrir nos services</a>
+      <a href="#about" class="btn-outline">Notre histoire</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">1786</div><div class="stat-label">Année de fondation</div></div>
+      <div><div class="stat-num">8+</div><div class="stat-label">Générations de banquiers</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Indépendant</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-eyebrow">Nos expertises</p>
+      <h2>Un savoir-faire au<br><em>cœur de votre stratégie</em></h2>
+    </div>
+    <p class="services-intro">De la gestion de votre patrimoine personnel à vos opérations d'entreprise, EkoBourse réunit trois pôles d'excellence complémentaires, pensés pour les entrepreneurs et les investisseurs exigeants.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h3 class="service-title">Banque Privée</h3>
+      <p class="service-desc">Notre savoir-faire familial au service de votre patrimoine. Une approche sur-mesure, fondée sur la confiance et la discrétion, pour protéger et faire fructifier votre capital sur le long terme.</p>
+      <a href="#contact" class="service-link">En savoir plus <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3 class="service-title">Asset Management</h3>
+      <p class="service-desc">Une gestion de conviction avec un objectif de valorisation du capital à long terme. Nos gérants sélectionnent avec rigueur chaque opportunité pour optimiser la performance de votre portefeuille.</p>
+      <a href="#contact" class="service-link">En savoir plus <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <h3 class="service-title">Banque d'Affaires</h3>
+      <p class="service-desc">Une banque d'affaires d'entrepreneurs pour les entrepreneurs. Fusions-acquisitions, levées de fonds, introductions en bourse : nous partageons votre vision et votre ambition de croissance.</p>
+      <a href="#contact" class="service-link">En savoir plus <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-visual">
+    <div class="about-img-frame">
+      <div class="about-year">1786</div>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">8</div>
+      <div class="about-badge-text">générations de banquiers</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <p class="section-eyebrow">Notre histoire</p>
+    <h2>Indépendants,<br><em>depuis toujours.</em></h2>
+    <p class="about-text">Banquiers depuis plus de huit générations, nous sommes des entrepreneurs qui ont toujours su garder leur indépendance et leurs valeurs. Nous adapter, innover, anticiper… pour mieux durer : c'est ce que nous savons faire de mieux.</p>
+    <p class="about-text">Notre singularité réside dans cette double nature : nous sommes à la fois une institution bicentenaire et un acteur agile, toujours en mouvement, toujours au plus proche des besoins de nos clients.</p>
+    <div class="gold-divider"></div>
+    <div class="about-advantages">
+      <div class="advantage">
+        <div class="advantage-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div>
+          <div class="advantage-title">Indépendance totale</div>
+          <div class="advantage-desc">Aucun actionnaire institutionnel. Des décisions prises dans votre seul intérêt.</div>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div>
+          <div class="advantage-title">Relation de long terme</div>
+          <div class="advantage-desc">Nous accompagnons nos clients sur plusieurs générations, avec la même rigueur et la même proximité.</div>
+        </div>
+      </div>
+      <div class="advantage">
+        <div class="advantage-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="advantage-title">Innovation &amp; tradition</div>
+          <div class="advantage-desc">Deux siècles d'expérience, des outils d'aujourd'hui pour les enjeux de demain.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="values">
+  <div class="values-header">
+    <p class="section-eyebrow">Nos engagements</p>
+    <h2>Ce qui nous <em>définit</em></h2>
+    <p class="values-subtitle">Chez EkoBourse, nos valeurs ne sont pas des mots sur un mur. Ce sont des actions concrètes, des programmes mesurables et des engagements quotidiens envers nos collaborateurs comme envers nos clients.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <p class="value-num">— 01</p>
+      <h3 class="value-title">Singularité</h3>
+      <p class="value-desc">Toutes les cultures, origines ethniques et sociales, couleurs de peau, nationalités, croyances religieuses et parcours ont leur place chez EkoBourse. Notre force, c'est notre diversité.</p>
+    </div>
+    <div class="value-card">
+      <p class="value-num">— 02</p>
+      <h3 class="value-title">Égalité</h3>
+      <p class="value-desc">Fifty-fifty : un programme d'actions concrètes pour accélérer la parité managériale. C'est l'une des nombreuses facettes de nos actions au service de la carrière des femmes.</p>
+    </div>
+    <div class="value-card">
+      <p class="value-num">— 03</p>
+      <h3 class="value-title">Générations</h3>
+      <p class="value-desc">Le talent n'a pas d'âge. Nous favorisons l'employabilité des plus jeunes et des plus âgés, et encourageons le partage intergénérationnel. Car nous avons tous à apprendre les uns des autres.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cta-band">
+  <div class="cta-content">
+    <h2>Prêt à construire<br><em>l'avenir de votre patrimoine ?</em></h2>
+    <p class="cta-sub">Nos équipes sont à votre disposition pour un premier échange confidentiel et sans engagement.</p>
+    <div class="cta-buttons">
+      <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+      <a href="#services" class="btn-outline">Explorer nos services</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-eyebrow">Nous contacter</p>
+    <h2>Parlons de votre<br><em>avenir financier</em></h2>
+    <p>Chaque situation patrimoniale est unique. Nos banquiers privés vous reçoivent en toute confidentialité pour comprendre vos objectifs et vous proposer des solutions sur-mesure.</p>
+    <div class="contact-items">
+      <div class="contact-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 12, Rue de la Paix — 75002 Paris</div>
+      <div class="contact-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.8 19.79 19.79 0 0 1 1.61 5.18 2 2 0 0 1 3.58 3h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 10.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17.92z"/></svg> +33 1 42 00 00 00</div>
+      <div class="contact-item"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> contact@ekobourse.com</div>
+    </div>
+  </div>
+  <div>
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <input type="text" placeholder="Prénom" required />
+        <input type="text" placeholder="Nom" required />
+      </div>
+      <input type="email" placeholder="Adresse e-mail" required />
+      <input type="tel" placeholder="Téléphone" />
+      <select required><option value="" disabled selected>Vous êtes…</option><option>Entrepreneur</option><option>Investisseur privé</option><option>Family office</option><option>Dirigeant d'entreprise</option><option>Autre</option></select>
+      <select><option value="" disabled selected>Service souhaité</option><option>Banque Privée</option><option>Asset Management</option><option>Banque d'Affaires</option><option>Renseignements généraux</option></select>
+      <textarea placeholder="Votre message ou votre demande…"></textarea>
+      <p class="form-note">Échange confidentiel — Vos données ne sont pas partagées avec des tiers.</p>
+      <button type="submit" class="form-submit">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">EkoBourse</span>
+      <p class="footer-tagline">Banque privée indépendante depuis 1786.<br>Huit générations au service de votre patrimoine.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Services</p>
+      <ul class="footer-links">
+        <li><a href="#services">Banque Privée</a></li>
+        <li><a href="#services">Asset Management</a></li>
+        <li><a href="#services">Banque d'Affaires</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Entreprise</p>
+      <ul class="footer-links">
+        <li><a href="#about">Notre histoire</a></li>
+        <li><a href="#values">Nos valeurs</a></li>
+        <li><a href="#contact">Carrières</a></li>
+        <li><a href="#contact">Presse</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Cibles</p>
+      <ul class="footer-links">
+        <li><a href="#contact">Entrepreneurs</a></li>
+        <li><a href="#contact">Investisseurs</a></li>
+        <li><a href="#contact">Family Offices</a></li>
+        <li><a href="#contact">Dirigeants</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Banque EkoBourse. Tous droits réservés.</p>
+    <ul class="footer-legal">
+      <li><a href="#">Mentions légales</a></li>
+      <li><a href="#">Politique de confidentialité</a></li>
+      <li><a href="#">Cookies</a></li>
+      <li><a href="#">AMF</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message envoyé ✓';
+    btn.style.background = '#4a7c59';
+    btn.disabled = true;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .value-card, .advantage').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
